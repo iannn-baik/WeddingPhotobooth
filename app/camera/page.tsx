@@ -98,6 +98,7 @@ export default function CameraPage() {
     canvas.height = Math.round(video.videoHeight * scale);
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
     // Kamera depan dicerminkan agar sama seperti pratinjau; kamera belakang tidak.
     if (facing === "user") {
       ctx.translate(canvas.width, 0);
@@ -257,12 +258,17 @@ export default function CameraPage() {
                 playsInline
                 muted
                 className="slot-video"
-                style={{ ...slotStyle(activeSlot), opacity: cameraReady ? 1 : 0, transform: facing === "user" ? "scaleX(-1)" : "none" }}
+                style={{
+                  ...slotStyle(activeSlot),
+                  opacity: cameraReady ? 1 : 0,
+                  transform: facing === "user" ? "scaleX(-1)" : "none",
+                }}
               />
               {countdown !== null && countdown > 0 && (
                 <div className="countdown"><CountNumber key={countdown} value={countdown} /></div>
               )}
               <img className="booth-frame" src={frame.file} alt={`Bingkai ${frame.label}`} />
+              {frame.overlay && <img className="booth-frame" src={frame.overlay} alt="" />}
             </div>
 
             <p className="helper-text center">

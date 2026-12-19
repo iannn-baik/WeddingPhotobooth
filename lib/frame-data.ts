@@ -5,6 +5,7 @@ export type Frame = {
   id: string;
   label: string;
   file: string;
+  overlay?: string; // lapisan di atas foto (mis. mempelai)
   width: number;
   height: number;
   band: string;
@@ -17,6 +18,7 @@ export const FRAMES: Frame[] = [
     id: "happy-wedding",
     label: "Happy Wedding",
     file: "/frames/happy-wedding.png",
+    overlay: "/frames/happy-wedding-overlay.png",
     width: 625,
     height: 925,
     band: "#4a2e20",

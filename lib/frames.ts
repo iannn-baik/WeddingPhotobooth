@@ -88,6 +88,10 @@ export async function composePhotobooth(frame: Frame, shots: string[], message: 
   });
 
   ctx.drawImage(template, 0, 0, OUT_W, frameH);
+  if (frame.overlay) {
+    const overlay = await loadImage(frame.overlay);
+    ctx.drawImage(overlay, 0, 0, OUT_W, frameH);
+  }
 
   if (text) drawMessage(ctx, text, frame, frameH, bandH);
 
